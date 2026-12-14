@@ -75,4 +75,4 @@ overlay.addEventListener('click',e=>{if(e.target===overlay)closeExercise()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeExercise()});
 document.querySelectorAll('.gallery-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.gallery-tab').forEach(x=>x.classList.toggle('selected',x===b));showGallery(b.dataset.filter)}));
 showGallery();
-</script></body></html>
+</script><script defer src="wellness.js"></script></body></html>
