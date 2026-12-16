@@ -94,3 +94,42 @@ render();
     if(workoutFold)workoutFold.open=true;
   }
 })();
+
+
+/* Optional visitor setup: preferences stay in this browser. */
+(()=>{
+const key='mermaid-academy-visitor-v1';
+let profile={name:'',level:'beginner',days:[2,5]};
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.days))profile={...profile,...saved}}catch{}
+const style=document.createElement('style');
+style.textContent=`
+.ma-visitor{margin:20px auto;padding:20px;border:1px solid #80c7d366;border-radius:18px;background:#0b3447;color:#efffff}
+.ma-visitor h2{color:#efffff;margin:0 0 8px}.ma-visitor p{color:#d0e8ee}
+.ma-visitor label{display:block;margin:10px 0}.ma-visitor input[type=text],.ma-visitor select{padding:9px;border-radius:8px;border:1px solid #80c7d3;background:#092b3c;color:white;max-width:100%;box-sizing:border-box}
+.ma-visitor button{padding:9px 14px;margin:5px 5px 5px 0;border:1px solid #9adfe4;border-radius:9px;background:#15566a;color:white;cursor:pointer}
+.ma-visitor .ma-day-options{display:flex;flex-wrap:wrap;gap:10px}
+.ma-visitor .ma-day-options label{white-space:nowrap}
+.ma-visitor :focus-visible{outline:3px solid #f1d88a;outline-offset:3px}
+`;
+document.head.append(style);
+const section=document.createElement('section');section.className='ma-visitor shell';section.id='visitor-preferences';
+section.innerHTML=`<h2>🐚 Make the Academy yours</h2><p>Choose your training preferences. No account needed. These settings stay in this browser.</p>
+<label>Display name (optional) <input id="ma-visitor-name" type="text" maxlength="50" placeholder="Your mermaid name"></label>
+<label>Training level <select id="ma-visitor-level"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+<p>Preferred training days</p><div class="ma-day-options" id="ma-visitor-days"></div>
+<button type="button" id="ma-visitor-save">Save my preferences</button><button type="button" id="ma-visitor-reset">Reset preferences</button>
+<p id="ma-visitor-status" aria-live="polite"></p>
+<p style="font-size:.85rem">Your preferences are separate from the shared exercise library. Existing workout calendar and journal features keep their current schedules until personalized scheduling is connected. Browser data can be cleared, and other people using this device may see your entries. Never log sensitive information on a shared device.</p>`;
+const anchor=document.querySelector('#wellness');if(anchor)anchor.before(section);else document.body.append(section);
+const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const days=section.querySelector('#ma-visitor-days');
+days.innerHTML=names.map((n,i)=>'<label><input type="checkbox" value="'+i+'"> '+n+'</label>').join('');
+const name=section.querySelector('#ma-visitor-name'),level=section.querySelector('#ma-visitor-level'),status=section.querySelector('#ma-visitor-status');
+const render=()=>{name.value=profile.name||'';level.value=profile.level||'beginner';days.querySelectorAll('input').forEach(c=>c.checked=profile.days.includes(Number(c.value)))};
+section.querySelector('#ma-visitor-save').onclick=()=>{
+profile={name:name.value.trim().slice(0,50),level:level.value,days:[...days.querySelectorAll('input:checked')].map(c=>Number(c.value))};
+try{localStorage.setItem(key,JSON.stringify(profile));status.textContent='Preferences saved on this device.'}catch{status.textContent='This browser did not allow saving. Check your storage settings.'}
+};
+section.querySelector('#ma-visitor-reset').onclick=()=>{profile={name:'',level:'beginner',days:[2,5]};localStorage.removeItem(key);render();status.textContent='Preferences reset.'};
+render();
+})();
