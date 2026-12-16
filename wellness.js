@@ -159,3 +159,44 @@ section.innerHTML=`<details class="ma-fold"><summary>More water safety tips</sum
 const target=[...document.querySelectorAll('section.shell')].find(e=>e.textContent.includes('Water safety & technique'));
 if(target)target.after(section);else document.querySelector('#wellness')?.before(section);
 })();
+
+
+/* Public layout: visitor setup first, one consolidated safety section last. */
+(()=>{
+const preferences=document.getElementById('visitor-preferences');
+const first=document.querySelector('main > section, main > .shell, body > .shell, body > main');
+if(preferences){
+ const main=document.querySelector('main');
+ if(main)main.prepend(preferences);
+ else {const header=document.querySelector('header');if(header)header.after(preferences);else document.body.prepend(preferences)}
+}
+const extra=document.getElementById('academy-extra-safety');
+const original=[...document.querySelectorAll('section.shell')].find(el=>el!==extra&&el.textContent.includes('Water safety & technique'));
+if(extra){
+ const details=extra.querySelector('details');
+ const body=details?.querySelector('.ma-fold-body');
+ if(details&&body){
+   const heading=details.querySelector('summary');if(heading)heading.textContent='Water safety & technique';
+   const list=body.querySelector('ul');
+   if(original){
+     const source=original.querySelector('.ma-fold-body')||original;
+     const text=source.innerText||source.textContent||'';
+     const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+     const seen=new Set([...list.querySelectorAll('li')].map(li=>li.textContent.toLowerCase()));
+     for(const line of lines){
+       if(/^(water safety|technique|safety tips)$/i.test(line)||line.length<12||line.length>450)continue;
+       const normalized=line.toLowerCase();
+       if([...seen].some(s=>s.includes(normalized)||normalized.includes(s)))continue;
+       const li=document.createElement('li');li.textContent=line;list.append(li);seen.add(normalized);
+     }
+     original.remove();
+   }
+   body.querySelectorAll(':scope > p').forEach(p=>{
+      const li=document.createElement('li');li.textContent=p.textContent;
+      list.prepend(li);p.remove();
+   });
+ }
+ const footer=document.querySelector('.footer, footer');
+ if(footer)footer.before(extra);else document.body.append(extra);
+}
+})();
