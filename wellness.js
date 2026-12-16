@@ -133,3 +133,29 @@ try{localStorage.setItem(key,JSON.stringify(profile));status.textContent='Prefer
 section.querySelector('#ma-visitor-reset').onclick=()=>{profile={name:'',level:'beginner',days:[2,5]};localStorage.removeItem(key);render();status.textContent='Preferences reset.'};
 render();
 })();
+
+
+/* Public academy safety guidance and venue-neutral wording. */
+(()=>{
+const scrub=()=>{
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+nodes.forEach(node=>{if(/YMCA|Rocky Mount/i.test(node.nodeValue)){node.nodeValue=node.nodeValue.replace(/(?:the )?Rocky Mount YMCA/gi,'your local pool').replace(/(?:the )?YMCA/gi,'your local pool').replace(/Rocky Mount/gi,'your area')}});
+};
+scrub();
+const section=document.createElement('section');section.className='shell ma-visitor';section.id='academy-extra-safety';
+section.innerHTML=`<details class="ma-fold"><summary>More water safety tips</summary><div class="ma-fold-body">
+<p>Mermaid swimming is a skill to build gradually, not a breath-holding contest. Choose a supervised pool that permits monofins and mermaid tails.</p>
+<ul>
+<li><strong>Never swim alone.</strong> Have an attentive, capable swimming buddy and follow lifeguard instructions.</li>
+<li><strong>No underwater breath-holding challenges.</strong> Avoid hyperventilating, prolonged underwater swims, and competing to stay submerged. Shallow-water blackout can happen without warning.</li>
+<li><strong>Practice without the tail first.</strong> Be comfortable floating, rolling onto your back, and swimming normally before using a monofin. Learn how to release the tail and fin quickly.</li>
+<li><strong>Stay within your ability.</strong> Start in water where you feel confident, take frequent breaks, and stop for dizziness, chest discomfort, unusual breathlessness, cramps, or fatigue.</li>
+<li><strong>Keep exits clear.</strong> Know pool depth, rules, entry and exit points. Never use a tail in crowded lanes or where it could snag.</li>
+<li><strong>For children:</strong> A responsible adult must actively supervise in the water. Mermaid equipment is not a flotation device or a substitute for swimming lessons.</li>
+<li><strong>Use clean, well-fitting gear.</strong> Check straps and fabric for damage and rinse equipment after use.</li>
+</ul><p><strong>Training reminder:</strong> This Academy is educational, not a substitute for supervised swimming instruction or professional mermaid certification.</p>
+</div></details>`;
+const target=[...document.querySelectorAll('section.shell')].find(e=>e.textContent.includes('Water safety & technique'));
+if(target)target.after(section);else document.querySelector('#wellness')?.before(section);
+})();
