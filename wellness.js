@@ -48,3 +48,49 @@ $('ma-fueled').onchange=e=>{entry().fueled=e.target.checked;persist();render()};
 $('ma-note').oninput=e=>{entry().note=e.target.value;persist()};
 render();
 })();
+
+/* Collapsible Academy sections and automatic current-day selection. */
+(()=>{
+  const css=document.createElement('style');
+  css.textContent=`
+  .ma-fold{width:100%;min-width:0}
+  .ma-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:1.12rem;padding:4px 0 12px;color:inherit}
+  .ma-fold>summary::-webkit-details-marker{display:none}
+  .ma-fold>summary::after{content:'⌄';font-size:1.5rem;line-height:1;transition:transform .15s}
+  .ma-fold[open]>summary::after{transform:rotate(180deg)}
+  .ma-fold>summary:focus-visible{outline:3px solid #f1d88a;outline-offset:4px;border-radius:6px}
+  .ma-fold-body{min-width:0}
+  .ma-fold-body>.row:first-child>h2,.ma-fold-body>h2:first-child,.ma-fold-body>h3:first-child{display:none}
+  .ma-fold-body>.row:first-child{margin-top:0}
+  @media print{.ma-fold:not([open])>.ma-fold-body{display:block!important}}
+  `;
+  document.head.append(css);
+  const fold=(host,title,open=false)=>{
+    if(!host||host.querySelector(':scope > .ma-fold'))return;
+    const details=document.createElement('details');details.className='ma-fold';details.open=open;
+    const summary=document.createElement('summary');summary.textContent=title;
+    const body=document.createElement('div');body.className='ma-fold-body';
+    while(host.firstChild)body.append(host.firstChild);
+    details.append(summary,body);host.append(details);
+    return details;
+  };
+  const sections=[...document.querySelectorAll('section.shell')];
+  const find=phrase=>sections.find(el=>el.textContent.includes(phrase));
+  fold(find('Training progress'),'Training progress');
+  fold(find('Training calendar'),'Training calendar');
+  const workout=document.getElementById('workTitle')?.closest('.shell');
+  const workoutFold=fold(workout,'Today’s workout',true);
+  fold(document.getElementById('energy')?.closest('.shell'),'Mermaid journal');
+  fold(find('Water safety & technique'),'Water safety & technique');
+  fold(find('Keep your progress'),'Keep your progress');
+  fold(document.getElementById('wellness'),'Mermaid wellness');
+  // The training gallery already has a native expandable section.
+  // Select the actual calendar date, not simply the first day of the week.
+  const now=new Date(),start=new Date(2026,11,14,12);
+  const current=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+  const delta=Math.round((current-start)/86400000);
+  if(delta>=0&&delta<56){
+    document.getElementById('today')?.click();
+    if(workoutFold)workoutFold.open=true;
+  }
+})();
