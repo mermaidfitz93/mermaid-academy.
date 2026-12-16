@@ -5,7 +5,7 @@ const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+
 let state={goal:80,days:{}};
 try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&typeof saved==='object'){state.goal=Number(saved.goal)||80;state.days=saved.days&&typeof saved.days==='object'?saved.days:{}}}catch{}
 const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}};
-const entry=()=>state.days[today()]??={water:0,sugar:'',swap:false,fueled:false,note:''};
+const entry=()=>state.days[today()]??={water:0,meals:{},note:''};
 const style=document.createElement('style');
 style.textContent=`
 .wellness{margin:24px auto;padding:24px;border:1px solid rgba(153,231,232,.35);border-radius:22px;background:linear-gradient(135deg,rgba(12,66,83,.94),rgba(21,49,75,.95));color:#efffff;box-shadow:0 12px 40px #071b2940}
@@ -14,7 +14,7 @@ style.textContent=`
 .wellness button{cursor:pointer;border:1px solid #8ed7e4;border-radius:12px;padding:10px 14px;background:#14546b;color:white;font:inherit;margin:3px}
 .wellness button:hover{background:#1b738a}.wellness button:focus-visible,.wellness input:focus-visible,.wellness textarea:focus-visible{outline:3px solid #f1d88a;outline-offset:2px}
 .wellness .water-track{height:13px;background:#092c3b;border-radius:30px;overflow:hidden;margin:12px 0}.wellness .water-fill{height:100%;background:linear-gradient(90deg,#40b6db,#9df0ef);transition:width .2s}
-.wellness label{display:block;margin:12px 0;color:#e9ffff}.wellness textarea,.wellness select,.wellness input[type=number]{box-sizing:border-box;width:100%;max-width:100%;background:#082e40;color:white;border:1px solid #80c7d3;border-radius:10px;padding:10px;font:inherit}
+.wellness label{display:block;margin:12px 0;color:#e9ffff}.wellness textarea,.wellness select,.wellness input[type=number],.wellness input[type=text]{box-sizing:border-box;width:100%;max-width:100%;background:#082e40;color:white;border:1px solid #80c7d3;border-radius:10px;padding:10px;font:inherit}
 .wellness input[type=checkbox]{accent-color:#66d7d7;margin-right:9px}.wellness .small{font-size:.85rem;color:#b9d7de}.wellness .coach{margin-top:18px;padding:14px;border-left:3px solid #9bdcdd;background:#ffffff0b;border-radius:8px}
 .wellness .weekdays{display:flex;gap:6px;flex-wrap:wrap}.wellness .weekdays span{font-size:.8rem;background:#ffffff16;border-radius:9px;padding:6px 9px}
 @media print{.wellness button{display:none}}
@@ -24,28 +24,33 @@ const section=document.createElement('section');section.className='wellness shel
 section.innerHTML=`<h2>💧 Mermaid Wellness</h2><p>Build the habit, one day at a time. Your entries stay on this device.</p>
 <div class="wellness-grid">
 <div class="wellness-panel"><h3>Plain Water Tracker</h3><div id="ma-water-total" aria-live="polite"></div><div class="water-track"><div class="water-fill" id="ma-water-fill"></div></div><div id="ma-water-buttons"><button type="button" data-add="8">+8 oz</button><button type="button" data-add="12">+12 oz</button><button type="button" data-add="16">+16 oz</button><button type="button" data-add="24">+24 oz</button></div><label>Daily water target (oz)<input id="ma-goal" type="number" min="8" max="256" step="8" value="80"></label><button type="button" id="ma-undo">Undo 8 oz</button><p class="small">Plain water only. Set a comfortable personal target; this isn't a required amount.</p></div>
-<div class="wellness-panel"><h3>Sugar Awareness</h3><p class="small">Notice added sugar without counting calories or banning treats.</p><label>Today's added-sugar choices<select id="ma-sugar"><option value="">Choose a check-in</option><option value="reduced">I made a lower-added-sugar choice</option><option value="usual">About my usual amount</option><option value="more">More than I intended</option></select></label><label><input type="checkbox" id="ma-swap">I made one intentional swap</label><label><input type="checkbox" id="ma-fueled">I ate enough to fuel my day</label><label>What did I notice?<textarea id="ma-note" rows="3" placeholder="Cravings, patterns, wins, obstacles..."></textarea></label></div>
-</div><div class="coach"><strong>🧜‍♀️ Coach Mode: Firm & Supportive</strong><p id="ma-coach" aria-live="polite"></p><div id="ma-week" class="weekdays"></div><p class="small">No punishment, skipped meals, or making up for treats. Progress means returning to the plan.</p></div>`;
+<div class="wellness-panel"><h3>Food Journal</h3><p class="small">Record meals, snacks, and how you felt. No calorie counting required.</p>
+<label>Breakfast<textarea id="ma-food-breakfast" rows="2" placeholder="What did you have?"></textarea></label>
+<label>Lunch<textarea id="ma-food-lunch" rows="2" placeholder="What did you have?"></textarea></label>
+<label>Dinner<textarea id="ma-food-dinner" rows="2" placeholder="What did you have?"></textarea></label>
+<label>Snacks<textarea id="ma-food-snacks" rows="2" placeholder="Snacks and drinks"></textarea></label>
+<label>How did you feel today?<textarea id="ma-note" rows="3" placeholder="Energy, hunger, enjoyment, anything you noticed..."></textarea></label>
+</div></div>
+<div class="wellness-panel" style="margin-top:18px"><h3>My Reminders</h3><p class="small">Write your own gentle reminders or goals. They appear here whenever you open the Academy. This does not send phone notifications.</p>
+<label>What would you like to remember?<textarea id="ma-reminders" rows="3" placeholder="For example: Pack my swim bag, eat lunch, stretch after practice..."></textarea></label>
+<div id="ma-week" class="weekdays" aria-label="Last seven days of water tracking"></div>
+<p class="small">Your journal and reminders are saved only in this browser. Avoid sensitive notes on shared devices.</p></div>`;
 const anchor=document.querySelector('.footer');if(anchor)anchor.before(section);else document.body.append(section);
 const $=id=>document.getElementById(id);
 const render=()=>{
 const e=entry();$('ma-water-total').textContent=e.water+' oz of plain water logged today';$('ma-water-fill').style.width=Math.min(100,100*e.water/state.goal)+'%';
-$('ma-goal').value=state.goal;$('ma-sugar').value=e.sugar||'';$('ma-swap').checked=!!e.swap;$('ma-fueled').checked=!!e.fueled;$('ma-note').value=e.note||'';
-const checked=!!e.sugar;let msg='Your assignment: log your water and notice one added-sugar habit today.';
-if(checked&&e.swap)msg='You followed through on an intentional choice. Keep that momentum going tomorrow.';
-else if(checked)msg='You checked in. Now choose one practical change for tomorrow — no vague promises.';
-if(e.water===0)msg+=' Start with a glass of water when you can.';
-$('ma-coach').textContent=msg;
-const dates=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const v=state.days[k];dates.push('<span>'+d.toLocaleDateString('en-US',{weekday:'short'})+': '+(v?(v.water||0)+' oz · '+(v.sugar?'✓ check-in':'no check-in'):'—')+'</span>')}
+$('ma-goal').value=state.goal;
+for(const meal of ['breakfast','lunch','dinner','snacks'])$('ma-food-'+meal).value=(e.meals&&e.meals[meal])||'';
+$('ma-note').value=e.note||'';$('ma-reminders').value=state.reminders||'';
+const dates=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const v=state.days[k];dates.push('<span>'+d.toLocaleDateString('en-US',{weekday:'short'})+': '+(v?(v.water||0)+' oz · '+(v.meals&&Object.values(v.meals).some(Boolean)?'✓ food journal':'no food entry'):'—')+'</span>')}
 $('ma-week').innerHTML=dates.join('');
 };
 section.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{entry().water+=Number(b.dataset.add);persist();render()}));
 $('ma-undo').onclick=()=>{entry().water=Math.max(0,entry().water-8);persist();render()};
 $('ma-goal').onchange=e=>{state.goal=Math.min(256,Math.max(8,Number(e.target.value)||80));persist();render()};
-$('ma-sugar').onchange=e=>{entry().sugar=e.target.value;persist();render()};
-$('ma-swap').onchange=e=>{entry().swap=e.target.checked;persist();render()};
-$('ma-fueled').onchange=e=>{entry().fueled=e.target.checked;persist();render()};
-$('ma-note').oninput=e=>{entry().note=e.target.value;persist()};
+for(const meal of ['breakfast','lunch','dinner','snacks'])$('ma-food-'+meal).oninput=ev=>{const e=entry();e.meals??={};e.meals[meal]=ev.target.value;persist()};
+$('ma-reminders').oninput=ev=>{state.reminders=ev.target.value;persist()};
+$('ma-note').oninput=ev=>{entry().note=ev.target.value;persist()};
 render();
 })();
 
