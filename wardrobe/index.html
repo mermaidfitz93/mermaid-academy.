@@ -1,9 +1,18 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#102e29"><meta name=apple-mobile-web-app-title content="Wardrobe"><link rel="apple-touch-icon" sizes="180x180" href="./wardrobe-icon.png"><link rel="icon" type="image/png" href="./wardrobe-icon.png"><title>Fitz’s Enchanted Wardrobe</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#102e29"><meta name=apple-mobile-web-app-title content="Wardrobe"><link rel="apple-touch-icon" sizes="180x180" href="./wardrobe-icon.png"><link rel="icon" type="image/png" href="./wardrobe-icon.png"><title>Enchanted Wardrobe</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c2422;color:#fcf2dc;font:16px/1.45 system-ui}header{background:radial-gradient(ellipse at top,#285546,transparent 80%),#102e29;border-bottom:1px solid #967748;text-align:center;overflow:hidden;position:relative;padding:36px 0 0}h1,h2,h3{font:normal 36px Georgia;margin:0}h1{font-size:clamp(32px,5vw,66px);letter-spacing:-.04em;margin:4px 0 24px}h1 i{color:#ecd398}small,.tag{font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#e0bf80}header small{letter-spacing:5px}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:center;gap:0;position:relative}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #45645a;background:#173831;padding:11px 15px;border-radius:10px;min-width:0}button{cursor:pointer;font-size:14px;font-weight:600}button:hover,button.on{border-color:#dcb878;color:#ffe3a1;background:#285044}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#c2d2c9;padding:14px 21px}nav button.on{background:none}button.gold{background:#eccd91;color:#19342d;border-color:#eccd91}button.gold:hover{background:#ffe2aa}main,footer{max-width:1160px;margin:auto;padding:32px 5%}footer{font-size:13px;color:#b5cbbf;border-top:1px solid #34504a}footer button{margin-left:auto}.spread{justify-content:space-between;margin-bottom:20px}input,select,textarea{width:100%}input[type=checkbox]{width:auto;accent-color:#cfad68}label{display:block;font-size:14px;color:#cfded3;margin:13px 0}label>*{margin-top:5px;color:white}.pair,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair label{min-width:0;margin:4px 0}.grid{grid-template-columns:repeat(4,1fr);gap:20px}.card{padding:0;text-align:left;overflow:hidden;min-width:0;border-radius:15px;position:relative}.card b{display:block;font:21px Georgia;margin:6px 0;overflow-wrap:anywhere}.info{padding:15px}.art{display:grid;place-items:center;aspect-ratio:1.1;background:radial-gradient(#faf3de,#d6c8a9);overflow:hidden}.art img,.art svg{width:100%;height:100%;object-fit:contain;min-height:0}.art img{background:#122c27}.muted,p{color:#bbcec4;font-size:14px;overflow-wrap:anywhere}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:20px}dialog{width:min(520px,96vw);background:#102e29;color:inherit;border:1px solid #937c51;border-radius:17px;padding:22px;max-height:92dvh}dialog::backdrop{background:#000a}h3{font-size:26px}.danger{color:#ffb8a0}.box{background:#173831;border:1px solid #446155;border-radius:14px;padding:20px;margin:15px 0;overflow-wrap:anywhere}.branch{position:absolute;left:0;top:0;height:100%;width:24%;pointer-events:none}.mirror{left:auto;right:0;transform:scaleX(-1)}#board{width:min(100%,500px);aspect-ratio:1;margin:auto;position:relative;background:radial-gradient(#fff7e3,#d9c6a3);border-radius:12px;overflow:hidden}.layer{position:absolute;border:1px dashed transparent;touch-action:none;cursor:grab}.layer.sel{border-color:#865221}.layer img,.layer svg{display:block;width:100%;pointer-events:none}.strip{display:flex;overflow:auto;gap:8px;margin:12px 0}.strip button{flex:none;width:104px;padding:6px;overflow-wrap:anywhere}.strip .art{border-radius:6px}.strip img{max-height:84px}.count{color:#dabc84;font:18px Georgia}#preview img{max-height:170px;max-width:100%}details{margin:14px 0}summary{cursor:pointer}h2{font-size:30px}
+*{box-sizing:border-box}body{margin:0;background:var(--p0,#0c2422);color:#fcf2dc;font:16px/1.45 system-ui}header{background:radial-gradient(ellipse at top,var(--p2,#285546),transparent 80%),var(--p1,#102e29);border-bottom:1px solid #967748;text-align:center;overflow:hidden;position:relative;padding:36px 0 0}h1,h2,h3{font:normal 36px Georgia;margin:0}h1{font-size:clamp(32px,5vw,66px);letter-spacing:-.04em;margin:4px 0 24px}h1 i{color:var(--p6,#ecd398)}small,.tag{font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--p6,#e0bf80)}header small{letter-spacing:5px}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:center;gap:0;position:relative}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--p5,#45645a);background:var(--p3,#173831);padding:11px 15px;border-radius:10px;min-width:0}button{cursor:pointer;font-size:14px;font-weight:600}button:hover,button.on{border-color:var(--p6,#dcb878);color:var(--p6,#ffe3a1);background:var(--p4,#285044)}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#c2d2c9;padding:14px 21px}nav button.on{background:none}button.gold{background:var(--p6,#eccd91);color:#19342d;border-color:var(--p6,#eccd91)}button.gold:hover{background:var(--p6,#ffe2aa)}main,footer{max-width:1160px;margin:auto;padding:32px 5%}footer{font-size:13px;color:#b5cbbf;border-top:1px solid var(--p5,#34504a)}footer button{margin-left:auto}.spread{justify-content:space-between;margin-bottom:20px}input,select,textarea{width:100%}input[type=checkbox]{width:auto;accent-color:#cfad68}label{display:block;font-size:14px;color:#cfded3;margin:13px 0}label>*{margin-top:5px;color:white}.pair,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair label{min-width:0;margin:4px 0}.grid{grid-template-columns:repeat(4,1fr);gap:20px}.card{padding:0;text-align:left;overflow:hidden;min-width:0;border-radius:15px;position:relative}.card b{display:block;font:21px Georgia;margin:6px 0;overflow-wrap:anywhere}.info{padding:15px}.art{display:grid;place-items:center;aspect-ratio:1.1;background:radial-gradient(#faf3de,#d6c8a9);overflow:hidden}.art img,.art svg{width:100%;height:100%;object-fit:contain;min-height:0}.art img{background:var(--p1,#122c27)}.muted,p{color:#bbcec4;font-size:14px;overflow-wrap:anywhere}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:20px}dialog{width:min(520px,96vw);background:var(--p1,#102e29);color:inherit;border:1px solid #937c51;border-radius:17px;padding:22px;max-height:92dvh}dialog::backdrop{background:#000a}h3{font-size:26px}.danger{color:#ffb8a0}.box{background:var(--p3,#173831);border:1px solid var(--p5,#446155);border-radius:14px;padding:20px;margin:15px 0;overflow-wrap:anywhere}.branch{position:absolute;left:0;top:0;height:100%;width:24%;pointer-events:none}.mirror{left:auto;right:0;transform:scaleX(-1)}#board{width:min(100%,500px);aspect-ratio:1;margin:auto;position:relative;background:radial-gradient(#fff7e3,#d9c6a3);border-radius:12px;overflow:hidden}.layer{position:absolute;border:1px dashed transparent;touch-action:none;cursor:grab}.layer.sel{border-color:#865221}.layer img,.layer svg{display:block;width:100%;pointer-events:none}.strip{display:flex;overflow:auto;gap:8px;margin:12px 0}.strip button{flex:none;width:104px;padding:6px;overflow-wrap:anywhere}.strip .art{border-radius:6px}.strip img{max-height:84px}.count{color:#dabc84;font:18px Georgia}#preview img{max-height:170px;max-width:100%}details{margin:14px 0}summary{cursor:pointer}h2{font-size:30px}
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:12px}nav button{font-size:13px;padding:12px 7px}nav{justify-content:space-evenly}header{padding-top:30px}.branch{width:16%;height:85px}h1{max-width:76%;margin:6px auto 16px;font-size:36px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.info{padding:11px}.card b{font-size:18px}main{padding:24px 4%}h2{font-size:26px}button,select{padding:11px 10px}.tag{font-size:10px;letter-spacing:1px}dialog{padding:16px}.pair{gap:9px}}
+
+#owner,h1{position:relative;overflow-wrap:anywhere;max-width:72%;margin-inline:auto}#owner{display:block;letter-spacing:3px}
+nav button:last-child{color:var(--p6,#eccd91)}
+.palettes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.palettes label{border:1px solid #ffffff42;border-radius:10px;padding:10px 4px;margin:0;font-weight:600;text-align:center;cursor:pointer}
+.palettes label:has(:checked){outline:2px solid currentColor}
+.palettes input{width:auto;margin:0 6px 0 0;accent-color:currentColor}
+textarea{resize:vertical}#fields textarea{min-height:90px}
+@media(max-width:850px){nav{display:grid;grid-template-columns:repeat(3,1fr);max-width:500px;margin:auto}nav button{padding:10px 2px;font-size:14px}nav button.on{background:#ffffff09}}
 </style>
-<header><div id=leaves></div><small>✦ &nbsp; Fitz’s &nbsp; ✦</small><h1>Enchanted <i>Wardrobe</i></h1><nav></nav></header>
+<header><div id=leaves></div><small id=owner>✦</small><h1>Enchanted <i>Wardrobe</i></h1><nav></nav></header>
 <main>Opening the wardrobe…</main><footer class=row>Saved in this browser only. Back up before clearing site data or switching devices.<button onclick="backup()">Backup & restore</button></footer>
 <dialog><form id=form><div class="row spread"><h3 id=heading></h3><button type=button onclick="modal.close()" aria-label=Close>✕</button></div><div id=fields></div><div class="row spread" id=actions></div></form></dialog>
 <script>
@@ -16,7 +25,7 @@ const drawings=[
 [1,-1].map(k=>`<g transform="translate(80 75) scale(${k} 1)"><path fill="#528990" d="M0 0Q10-47 71-62Q65-7 17 3Q61 6 43 55Q5 47 0 0Z"/><path fill="#a9c8ad" d="M3 0Q13-30 59-50Q44-15 3 0M6 7Q36 12 39 44Q14 24 6 7"/><path d="M0 0L62-52M3 4L42 47M37-31L35-47M21-18L48-17"/></g>`).join(''),
 [0,43].map(x=>`<g transform="translate(${x} 0)"><path fill="#47312b" d="M26 24L70 20L63 92Q67 103 88 108L89 120H53L42 114V122H27L32 91Z"/><path fill="#784933" d="M21 17H74L70 43L25 34ZM30 86L65 82V91L30 96Z"/><path d="M41 43L43 81M53 43L54 81M24 28L70 36M28 115L89 114"/><rect x="47" y="84" width="10" height="10"/></g>`).join('')]
 function art(p){return p.photo?`<img alt="" src="${esc(p.photo)}">`:`<svg viewBox="0 0 160 144" fill="none" stroke="#c79b55" stroke-width="1.7" stroke-linejoin="round">${drawings[p.art]||'<path stroke="#37584c" stroke-width="4" d="M69 52a11 11 0 1 1 11 11v8L28 98h104L80 71"/>'}</svg>`}
-const cats='Corsets,Tops,Skirts,Pants,Dresses,Cloaks,Footwear,Jewelry,Headpieces,Wings,Tails,Props,Wigs,Materials,Accessories,Other'.split(','),roles=['Wish Fairy Fitz','Liora','Vireya','Dark Siren','Pirate','Viking','Peaseblossom','Mermaid'],tabs=['Closet','Outfits','Workshop','Faires','Stats']
+const defaultCats='Corsets,Tops,Skirts,Pants,Dresses,Cloaks,Footwear,Jewelry,Headpieces,Wings,Tails,Props,Wigs,Materials,Accessories,Other'.split(','),defaultRoles=['Fairy','Woodland Elf','Dark Fae','Siren','Pirate','Viking','Knight','Mermaid'],tabs=['Closet','Outfits','Workshop','Faires','Stats']
 let db,data={pieces:[],looks:[],work:[],events:[]},tab=0,search='',cat='',role=''
 const req=indexedDB.open('fitz-wardrobe-v1',1)
 req.onupgradeneeded=()=>req.result.createObjectStore('closet')
@@ -25,8 +34,70 @@ req.onsuccess=()=>{db=req.result;let q=db.transaction('closet').objectStore('clo
 function save(next){let t=db.transaction('closet','readwrite');t.onabort=()=>alert('Could not save. Check storage space.');t.oncomplete=()=>{data=next;modal.close();render()};t.objectStore('closet').put(next,1)}
 function put(key,o){save({...data,[key]:[o,...data[key].filter(x=>x.id!==o.id)]})}
 const btn=(s,f,c='')=>`<button type=button class="${c}" onclick="${f}">${esc(s)}</button>`,opts=(a,v)=>a.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join(''),byId=id=>data.pieces.find(x=>x.id===id),tags=p=>p.roles.split(',').map(s=>s.trim()).filter(Boolean)
+let cats=[],roles=[]
+const themes={
+ Forest:'0c2422 102e29 285546 173831 285044 45645a eccd91',
+ Moonlight:'151c33 202a47 3e5681 283758 344a70 54698c bcdfff',
+ Rose:'321522 411d2d 783956 51263a 6a324d 88516b ffc3ce',
+ Amethyst:'201730 30203e 614678 402c55 503862 725589 e4c1ff',
+ Lagoon:'072637 0b3749 146775 12465a 165566 417482 92f2e0',
+ Ember:'2d1916 40231e 794331 512e25 663c2c 8d594a ffc288'
+}
+const splitList=s=>[...new Set(String(s).split(/[,\n]/).map(v=>v.trim()).filter(Boolean))]
+function preferences(){
+ const p=data.preferences||{}
+ const clean=(s,n)=>typeof s==='string'?s.trim().slice(0,n):''
+ const list=(a,b)=>Array.isArray(a)&&a.every(x=>typeof x==='string')?splitList(a.join(',')):b
+ return {owner:clean(p.owner,32),title:clean(p.title,48)||'Enchanted Wardrobe',
+ theme:typeof p.theme==='string'&&Object.hasOwn(themes,p.theme)?p.theme:'Forest',
+ categories:list(p.categories,defaultCats),characters:list(p.characters,defaultRoles),hide:p.hide===true}
+}
+function paint(theme){
+ const colors=themes[theme].split(' ')
+ colors.forEach((v,i)=>document.documentElement.style.setProperty('--p'+i,'#'+v))
+ document.querySelector('meta[name="theme-color"]').content='#'+colors[1]
+}
+function applyPrefs(){
+ const p=preferences()
+ paint(p.theme)
+ $('owner').textContent=p.owner?'✦ '+p.owner+' ✦':'✦'
+ const words=p.title.split(/\s+/),last=words.pop()
+ document.querySelector('h1').innerHTML=esc(words.join(' '))+' <i>'+esc(last)+'</i>'
+ document.title=[p.owner,p.title].filter(Boolean).join(' · ')
+ document.querySelector('meta[name="apple-mobile-web-app-title"]').content=p.title==='Enchanted Wardrobe'?'Wardrobe':p.title
+ cats=[...new Set([...p.categories,...data.pieces.map(x=>x.category).filter(Boolean)])]
+ if(!cats.length)cats=['Other']
+ roles=p.characters
+}
+function customize(){
+ const p=preferences()
+ const form=field('owner','Name above the title (optional)',p.owner,'text','maxlength=32 placeholder="Fitz’s"')+
+ field('title','Wardrobe title',p.title,'text','maxlength=48 required')+
+ '<p>Choose a theme to preview it.</p><div class=palettes>'+Object.entries(themes).map(([name,palette])=>{
+ const c=palette.split(' ')
+ return '<label style="background:#'+c[3]+';color:#'+c[6]+'"><input type=radio name=theme value="'+name+'" '+(p.theme===name?'checked':'')+' onchange="paint(this.value)">'+name+'</label>'
+ }).join('')+'</div>'+
+ field('characters','Character shortcuts',p.characters.join(', '),'area')+
+ field('categories','Clothing categories',p.categories.join(', '),'area')+
+ '<p>Separate names with commas or new lines. Categories and characters on existing pieces stay searchable.</p>'+
+ '<label><input type=checkbox name=hide '+(p.hide?'checked':'')+'> Hide examples when my closet is empty</label>'+
+ '<p>Saved in this browser and included in your backups. Sharing the link gives others their own settings.</p>'+
+ btn('Use default settings','resetPrefs()')
+ openForm('Customize',form,v=>{
+ search=cat=role=''
+ save({...data,preferences:{owner:v.owner.trim(),title:v.title.trim(),theme:v.theme,characters:splitList(v.characters),categories:splitList(v.categories),hide:!!v.hide}})
+ })
+ modal.addEventListener('close',()=>paint(preferences().theme),{once:true})
+}
+function resetPrefs(){
+ if(confirm('Reset appearance and lists to defaults? All your pieces, outfits, projects and faires will stay.')){
+ search=cat=role=''
+ save({...data,preferences:{}})
+ }
+}
 function render(){
-nav.innerHTML=tabs.map((s,i)=>btn(s,`tab=${i};render()`,tab===i?'on':'')).join('')
+applyPrefs()
+nav.innerHTML=tabs.map((s,i)=>btn(s,`tab=${i};render()`,tab===i?'on':'')).join('')+btn('✧ Customize','customize()')
 let {pieces,looks,work,events}=data
 main.innerHTML=`<div class="row spread"><h2>${['My closet','Saved outfits','Workshop','Faire planner','Wardrobe stats'][tab]}</h2>${tab===4?'':btn(['＋ Add piece','＋ Build outfit','＋ Project','＋ Faire'][tab],['piece()','builder()','record()','record()'][tab],'gold')}</div>`
 if(tab===0){
@@ -36,8 +107,8 @@ $('q').oninput=e=>{search=e.target.value;list()};$('c').onchange=e=>{cat=e.targe
 else if(tab===4){let worn=pieces.filter(p=>+p.wears),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});main.innerHTML+=`<div class=box><h3>${pieces.length} pieces · ${looks.length} outfits</h3><p>Recorded cost &nbsp; ${money(pieces.reduce((a,p)=>a+Number(p.price||0),0))}</p><p>${pieces.length-worn.length} pieces with no wears logged</p>Most worn</div>`+worn.sort((a,b)=>b.wears-a.wears).slice(0,5).map(p=>`<p>${esc(p.name)} · ${esc(p.wears)} wears</p>`).join('')+ [...new Set(pieces.flatMap(tags))].map(s=>`<div class=box>${esc(s)} · ${money(pieces.filter(p=>tags(p).includes(s)).reduce((a,p)=>a+Number(p.price||0),0))}</div>`).join('')+'<p>Shared pieces count toward each character’s cost.</p>'}
 else records()
 }
-const samples=['Velvet bodice','Forest cloak','Dewdrop wings','Pirate boots'].map((name,art)=>({name,art,category:cats[[0,5,9,6][art]],roles:roles[[2,1,0,4][art]]}))
-function list(){let demo=!data.pieces.length,arr=(demo?samples:data.pieces).filter(p=>(!cat||cat===p.category)&&(!role||tags(p).includes(role))&&[p.name,p.roles,p.color,p.location,p.notes,p.category].join(' ').toLowerCase().includes(search.toLowerCase()))
+const samples=['Velvet bodice','Forest cloak','Dewdrop wings','Pirate boots'].map((name,art)=>({name,art,category:defaultCats[[0,5,9,6][art]],roles:defaultRoles[[2,1,0,4][art]]}))
+function list(){if(!data.pieces.length&&preferences().hide){$('results').innerHTML='<p>Tap Add piece to start your collection.</p>';return}let demo=!data.pieces.length,arr=(demo?samples:data.pieces).filter(p=>(!cat||cat===p.category)&&(!role||tags(p).includes(role))&&[p.name,p.roles,p.color,p.location,p.notes,p.category].join(' ').toLowerCase().includes(search.toLowerCase()))
 $('results').innerHTML=(demo?'<p>Illustrated examples · Tap one to customize it or add your first photo.</p>':`<p>${arr.length} of ${data.pieces.length} pieces</p>`)+`<div class=grid>${arr.map(p=>`<button class=card onclick="piece(${demo?'samples['+p.art+']':'data.pieces['+data.pieces.indexOf(p)+']'})"><div class=art>${art(p)}</div><div class=info><span class=tag>${esc(p.category)}</span><b>${esc(p.name)}</b><span class=muted>${esc(p.location||p.roles||'View details')}</span></div></button>`).join('')}</div>`+(arr.length?'':btn('No matches · Clear filters',"search=cat=role='';render()"))}
 function field(k,label,v='',type='text',extra=''){return `<label>${label}${type==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${type}" value="${esc(v)}" ${extra}>`}</label>`}
 function openForm(title,html,submit,del){
@@ -50,7 +121,7 @@ if(key==='pieces')next.looks=data.looks.map(l=>({...l,layers:l.layers.filter(a=>
 save(next)}
 function piece(p={}){
 let photo=p.photo||''
-openForm(p.id?'Edit piece':'Add piece',`<div id=preview>${photo?art(p):''}</div><label>Take or choose a photo<input type=file accept="image/*" id=pic></label>`+field('name','Piece name',p.name,'text','required')+`<label>Category<select name=category>${opts(cats,p.category||'Accessories')}</select></label>`+field('roles','Characters · separate with commas',p.roles)+`<div class=row>${roles.map((s,i)=>btn(s,`addRole(${i})`)).join('')}</div><div class=pair>`+field('color','Colors',p.color)+field('size','Size',p.size)+field('price','Cost ($)',p.price,'number','min=0 step=.01')+field('wears','Times worn',p.wears,'number','min=0')+'</div>'+field('location','Storage location',p.location)+field('notes','Notes & alterations',p.notes,'area'),v=>{search=cat=role='';put('pieces',{...p,...v,photo,id:p.id||crypto.randomUUID()})},p.id?()=>remove('pieces',p.id):null)
+openForm(p.id?'Edit piece':'Add piece',`<div id=preview>${photo?art(p):''}</div><label>Take or choose a photo<input type=file accept="image/*" id=pic></label>`+field('name','Piece name',p.name,'text','required')+`<label>Category<select name=category>${opts([...new Set([...cats,...(p.category?[p.category]:[])])],p.category||'Accessories')}</select></label>`+field('roles','Characters · separate with commas',p.roles)+`<div class=row>${roles.map((s,i)=>btn(s,`addRole(${i})`)).join('')}</div><div class=pair>`+field('color','Colors',p.color)+field('size','Size',p.size)+field('price','Cost ($)',p.price,'number','min=0 step=.01')+field('wears','Times worn',p.wears,'number','min=0')+'</div>'+field('location','Storage location',p.location)+field('notes','Notes & alterations',p.notes,'area'),v=>{search=cat=role='';put('pieces',{...p,...v,photo,id:p.id||crypto.randomUUID()})},p.id?()=>remove('pieces',p.id):null)
 $('pic').onchange=async e=>{let input=e.target,f=input.files[0],b=$('actions').lastChild;if(!f)return;b.disabled=input.disabled=true;try{let im=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,1280/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();photo=c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.82);if(input.isConnected)$('preview').innerHTML=art({photo})}catch{alert('Try a JPEG or PNG photo.')}finally{b.disabled=input.disabled=false}}}
 function addRole(i){let el=$('form').elements.roles;el.value=[...new Set([...tags({roles:el.value}),roles[i]])].join(', ')}
 function thumb(p,f=''){return `<button type=button onclick="${f||'piece(data.pieces['+data.pieces.indexOf(p)+'])'}"><div class=art>${art(p)}</div>${esc(p.name)}</button>`}
@@ -70,6 +141,6 @@ function record(i){let work=tab===2,k=work?'work':'events',o=data[k][i]||{}
 openForm(work?'Project':'Faire day',field('name',work?'Project':'Event',o.name,'text','required')+field('date',work?'Due date':'Date',o.date,'date')+field('status',work?'Status & budget':'Outfit',o.status)+(work?'':'<div class=row>'+data.looks.map((l,j)=>btn(l.name,`pack(${j})`)).join('')+'</div>')+field('notes',work?'Notes & ideas':'Location, weather & notes',o.notes,'area')+field('list',work?'Tasks · one per line':'Packing list · one per line',o.items?.map(x=>x.name).join('\n'),'area'),v=>put(k,{...v,id:o.id||crypto.randomUUID(),items:v.list.split('\n').map(s=>s.trim()).filter(Boolean).map(name=>({name,done:!!o.items?.find(x=>x.name===name)?.done}))}),o.id?()=>remove(k,o.id):null)}
 function pack(i){let l=data.looks[i],f=$('form').elements;f.status.value=l.name;f.list.value=l.layers.map(x=>byId(x.id).name).join('\n')}
 function backup(){openForm('Backup & restore','<p>Your closet lives in this browser on this device. Clearing site data can erase it. Download a private backup with photos and keep it somewhere safe, such as iCloud Drive.</p>'+btn('Download backup','download()','gold')+'<label>Restore from a wardrobe backup<input type=file accept=".json" id=restore></label><p>Restore replaces this browser’s wardrobe. Export a copy first.</p>')
-$('restore').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!['pieces','looks','events','work'].every(k=>Array.isArray(a[k])&&a[k].every(x=>typeof x.name==='string'&&typeof x.id==='string'))||!a.pieces.every(p=>typeof p.roles==='string'&&(!p.photo||/^data:image\/(jpeg|png);base64,/.test(p.photo))&&(p.art===undefined||Number.isInteger(p.art)))||!a.looks.every(l=>l.layers.every(x=>a.pieces.some(p=>p.id===x.id)&&[x.x,x.y,x.w].every(Number.isFinite)))||![...a.events,...a.work].every(o=>o.items.every(x=>typeof x.name==='string')))throw Error();if(confirm('Replace your closet with this backup of '+a.pieces.length+' pieces?')){search=cat=role='';save(a)}}catch{alert('Please choose a valid wardrobe backup.')}}}
-function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Fitz-Wardrobe-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+$('restore').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!['pieces','looks','events','work'].every(k=>Array.isArray(a[k])&&a[k].every(x=>typeof x.name==='string'&&typeof x.id==='string'))||!a.pieces.every(p=>typeof p.roles==='string'&&(!p.photo||/^data:image\/(jpeg|png);base64,/.test(p.photo))&&(p.art===undefined||Number.isInteger(p.art)))||!a.looks.every(l=>l.layers.every(x=>a.pieces.some(p=>p.id===x.id)&&[x.x,x.y,x.w].every(Number.isFinite)))||![...a.events,...a.work].every(o=>o.items.every(x=>typeof x.name==='string')))throw Error();if(confirm('Replace your closet with this backup of '+a.pieces.length+' pieces?')){search=cat=role='';if(!a.preferences&&data.preferences)a.preferences=data.preferences;save(a)}}catch{alert('Please choose a valid wardrobe backup.')}}}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Wardrobe-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 </script></html>
